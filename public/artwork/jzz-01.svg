@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1F2F2C"/><stop offset="1" stop-color="#0B1412"/></linearGradient>
+<radialGradient id="glow" cx="0.3" cy="0.25" r="0.9"><stop offset="0" stop-color="#C98B3C" stop-opacity="0.35"/><stop offset="1" stop-color="#C98B3C" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="600" height="600" fill="url(#bg)"/>
+<rect width="600" height="600" fill="url(#glow)"/>
+<circle cx="316.4" cy="180" r="96" fill="#F4DDA6" opacity="0.88"/><rect x="8" y="271.7" width="50.7" height="328.3" fill="#C98B3C" opacity="0.8"/><rect x="74.7" y="215.3" width="50.7" height="384.7" fill="#1F2F2C" opacity="0.6"/><rect x="141.3" y="417.3" width="50.7" height="182.7" fill="#1F2F2C" opacity="0.8"/><rect x="208" y="279.9" width="50.7" height="320.1" fill="#C98B3C" opacity="0.6"/><rect x="274.7" y="354.1" width="50.7" height="245.9" fill="#1F2F2C" opacity="0.7"/><rect x="341.3" y="264.5" width="50.7" height="335.5" fill="#1F2F2C" opacity="0.7"/><rect x="408" y="293.4" width="50.7" height="306.6" fill="#C98B3C" opacity="0.9"/><rect x="474.7" y="394.2" width="50.7" height="205.8" fill="#1F2F2C" opacity="0.8"/><rect x="541.3" y="391.9" width="50.7" height="208.1" fill="#1F2F2C" opacity="0.9"/>
+</svg>
