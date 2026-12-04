@@ -2,9 +2,9 @@
 
 import { Heart } from "lucide-react";
 
-import { useMusic } from "@/components/providers/music-provider";
+import { useFavorites } from "@/components/providers/music-provider";
 import { cn } from "@/lib/utils";
-import type { Track } from "@/data/music";
+import type { Track } from "@/lib/music/types";
 
 type FavoriteButtonProps = {
   track: Track;
@@ -12,7 +12,7 @@ type FavoriteButtonProps = {
 };
 
 export function FavoriteButton({ track, className }: FavoriteButtonProps) {
-  const { isFavorite, toggleFavorite } = useMusic();
+  const { isFavorite, toggleFavorite } = useFavorites();
   const favorite = isFavorite(track.id);
 
   return (
@@ -24,7 +24,7 @@ export function FavoriteButton({ track, className }: FavoriteButtonProps) {
           ? `Remove ${track.title} from favorites`
           : `Add ${track.title} to favorites`
       }
-      onClick={() => toggleFavorite(track.id)}
+      onClick={() => toggleFavorite(track)}
       className={cn(
         "inline-flex size-9 items-center justify-center rounded-full bg-ink/70 text-cream backdrop-blur transition-all outline-none hover:scale-110 hover:text-amber focus-visible:ring-2 focus-visible:ring-gold",
         favorite && "text-amber",

@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Disc, Music2, Search, Tag, User, X } from "lucide-react";
+import { Search, Tag, X } from "lucide-react";
 
 import {
   getSuggestions,
@@ -12,9 +12,6 @@ import {
 import { cn } from "@/lib/utils";
 
 const kindIcon: Record<SuggestionKind, React.ComponentType<{ className?: string }>> = {
-  track: Music2,
-  artist: User,
-  album: Disc,
   genre: Tag,
 };
 
@@ -22,9 +19,11 @@ type SearchBarProps = {
   query: string;
   onQueryChange: (value: string) => void;
   onPick: (suggestion: Suggestion) => void;
+  /** Enter pressed with no suggestion highlighted: search right away. */
+  onSubmit: () => void;
 };
 
-export function SearchBar({ query, onQueryChange, onPick }: SearchBarProps) {
+export function SearchBar({ query, onQueryChange, onPick, onSubmit }: SearchBarProps) {
   const id = React.useId();
   const listId = `${id}-list`;
   const inputRef = React.useRef<HTMLInputElement>(null);
@@ -63,6 +62,7 @@ export function SearchBar({ query, onQueryChange, onPick }: SearchBarProps) {
           pick(suggestions[active]);
         } else {
           setOpen(false);
+          onSubmit();
         }
         break;
       case "Escape":
