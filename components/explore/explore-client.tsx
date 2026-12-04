@@ -7,27 +7,56 @@ import { BackgroundPaths } from "@/components/ui/background-paths";
 import { SectionHeading } from "@/components/site/section-heading";
 import { SearchBar } from "@/components/explore/search-bar";
 import { GenreGrid } from "@/components/explore/genre-grid";
-import { FeaturedSection } from "@/components/explore/featured-section";
+import { FEATURED_COUNT, FeaturedSection } from "@/components/explore/featured-section";
 import { TrendingSection } from "@/components/explore/trending-section";
 import { MoodPicker } from "@/components/explore/mood-picker";
 import { ResultsSection } from "@/components/explore/results-section";
 import type { GenreId, MoodId } from "@/data/music";
-import {
-  applyFilters,
-  filtersFromParams,
-  type Filters,
-  type Suggestion,
-} from "@/lib/search";
+import { filtersFromParams, type Filters, type Suggestion } from "@/lib/search";
+import { useMusicFeed } from "@/lib/music/use-music-feed";
+
+/** Typing waits this long before searching (providers have API quotas). */
+const SEARCH_DEBOUNCE_MS = 600;
 
 const container = "mx-auto max-w-7xl px-4 sm:px-6 lg:px-8";
 
 export function ExploreClient() {
   const params = useSearchParams();
-  const [filters, setFilters] = React.useState<Filters>(() => filtersFromParams(params));
+  const initial = React.useMemo(() => filtersFromParams(params), [params]);
+  // `filters` follows every keystroke; `committed` is what is actually searched.
+  const [filters, setFilters] = React.useState<Filters>(initial);
+  const [committed, setCommitted] = React.useState<Filters>(initial);
   const resultsRef = React.useRef<HTMLDivElement>(null);
 
-  const results = React.useMemo(() => applyFilters(filters), [filters]);
-  const isActive = filters.query.trim() !== "" || filters.genre !== null || filters.mood !== null;
+  React.useEffect(() => {
+    if (filters.query === committed.query) return;
+    const timer = setTimeout(
+      () => setCommitted((c) => ({ ...c, query: filters.query })),
+      SEARCH_DEBOUNCE_MS,
+    );
+    return () => clearTimeout(timer);
+  }, [filters.query, committed.query]);
+
+  const isActive =
+    committed.query.trim() !== "" || committed.genre !== null || committed.mood !== null;
+  const searchFeed = useMusicFeed(isActive ? { mode: "search", query: committed } : null);
+  const trendingFeed = useMusicFeed(isActive ? null : { mode: "trending" });
+  const featuredIds = React.useMemo(
+    () =>
+      new Set(
+        trendingFeed.items
+          .filter((t) => t.playback.kind !== "unavailable")
+          .slice(0, FEATURED_COUNT)
+          .map((t) => t.id),
+      ),
+    [trendingFeed.items],
+  );
+
+  /** Applies a filter change to both the input and the search immediately. */
+  function apply(next: Filters) {
+    setFilters(next);
+    setCommitted(next);
+  }
 
   function scrollToResults() {
     requestAnimationFrame(() => {
@@ -38,24 +67,21 @@ export function ExploreClient() {
   const setQuery = (query: string) => setFilters((f) => ({ ...f, query }));
 
   function setGenre(genre: GenreId | null) {
-    setFilters((f) => ({ ...f, genre }));
+    apply({ ...filters, genre });
     if (genre) scrollToResults();
   }
 
   function setMood(mood: MoodId | null) {
-    setFilters((f) => ({ ...f, mood }));
+    apply({ ...filters, mood });
     if (mood) scrollToResults();
   }
 
   function pickSuggestion(s: Suggestion) {
-    if (s.kind === "genre" && s.genreId) {
-      setFilters((f) => ({ ...f, genre: s.genreId ?? null, query: "" }));
-    } else {
-      setQuery(s.value);
-    }
+    if (s.genreId) apply({ ...filters, genre: s.genreId, query: "" });
+    else apply({ ...filters, query: s.value });
   }
 
-  const clearAll = () => setFilters({ query: "", genre: null, mood: null });
+  const clearAll = () => apply({ query: "", genre: null, mood: null });
 
   return (
     <>
@@ -77,7 +103,12 @@ export function ExploreClient() {
             Find your next favorite song, artist or sound.
           </p>
           <div className="mt-9 w-full">
-            <SearchBar query={filters.query} onQueryChange={setQuery} onPick={pickSuggestion} />
+            <SearchBar
+              query={filters.query}
+              onQueryChange={setQuery}
+              onPick={pickSuggestion}
+              onSubmit={() => setCommitted(filters)}
+            />
           </div>
         </section>
       </BackgroundPaths>
@@ -86,13 +117,13 @@ export function ExploreClient() {
         <div ref={resultsRef} className="scroll-mt-24">
           {isActive && (
             <ResultsSection
-              results={results}
-              filters={filters}
-              onClearQuery={() => setQuery("")}
+              feed={searchFeed}
+              filters={committed}
+              onClearQuery={() => apply({ ...filters, query: "" })}
               onClearGenre={() => setGenre(null)}
               onClearMood={() => setMood(null)}
               onClearAll={clearAll}
-              onQuickGenre={(g) => setFilters({ query: "", genre: g, mood: null })}
+              onQuickGenre={(g) => apply({ query: "", genre: g, mood: null })}
             />
           )}
         </div>
@@ -102,7 +133,7 @@ export function ExploreClient() {
             id="genres-heading"
             eyebrow="Discover"
             title="Browse by genre"
-            description="Pick a genre to filter the whole catalogue."
+            description="Pick a genre to search every source at once."
           />
           <div className="mt-8">
             <GenreGrid selected={filters.genre} onSelect={setGenre} />
@@ -116,10 +147,10 @@ export function ExploreClient() {
                 id="featured-heading"
                 eyebrow="Featured"
                 title="Tonight on Radio-Jockey"
-                description="Hand-picked sounds from across the dial."
+                description="Live picks from across the dial, on every source."
               />
               <div className="mt-8">
-                <FeaturedSection />
+                <FeaturedSection items={trendingFeed.items} />
               </div>
             </section>
 
@@ -131,7 +162,7 @@ export function ExploreClient() {
                 description="What everyone is tuning into right now."
               />
               <div className="mt-8">
-                <TrendingSection />
+                <TrendingSection feed={trendingFeed} exclude={featuredIds} />
               </div>
             </section>
           </>

@@ -1,29 +1,34 @@
 "use client";
 
+import * as React from "react";
 import Link from "next/link";
-import { ArrowLeft, Radio } from "lucide-react";
+import { ArrowLeft, ExternalLink, Radio } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { Artwork } from "@/components/music/artwork";
 import { FavoriteButton } from "@/components/music/favorite-button";
-import { useMusic } from "@/components/providers/music-provider";
-import { getGenre, getMood } from "@/data/categories";
-import { getStationById } from "@/data/stations";
+import { ProviderBadge } from "@/components/music/provider-badge";
+import { LyricsPanel, LyricsUnavailable } from "@/components/radio/lyrics-panel";
+import { QueuePanel } from "@/components/radio/queue-panel";
+import { VintageRadio } from "@/components/radio/vintage-radio";
+import { usePlayer } from "@/components/providers/music-provider";
+import { providerMeta } from "@/lib/music/types";
+import { cn } from "@/lib/utils";
+
+type TabId = "details" | "queue" | "lyrics";
 
 export function RadioView() {
-  const { selectedTrack } = useMusic();
+  const { track } = usePlayer();
+  const [chosen, setChosen] = React.useState<TabId>("details");
 
-  if (!selectedTrack) {
+  if (!track) {
     return (
       <section className="mx-auto flex min-h-[80vh] max-w-xl flex-col items-center justify-center px-4 pt-24 text-center">
         <span className="inline-flex size-16 items-center justify-center rounded-full bg-walnut/60 text-amber">
           <Radio className="size-8" aria-hidden="true" />
         </span>
-        <h1 className="mt-6 font-display text-4xl font-semibold text-cream">
-          The dial is quiet.
-        </h1>
+        <h1 className="mt-6 font-display text-4xl font-semibold text-cream">The dial is quiet.</h1>
         <p className="mt-3 text-mute">
-          Choose a song on the Explore page and it will be waiting for you here.
+          Choose a song on the Explore page and it will start playing here.
         </p>
         <Button asChild variant="amber" size="lg" className="mt-8">
           <Link href="/explore">Explore Music</Link>
@@ -32,7 +37,13 @@ export function RadioView() {
     );
   }
 
-  const station = getStationById(selectedTrack.stationId);
+  const tabs: { id: TabId; label: string }[] = [
+    { id: "details", label: "Details" },
+    { id: "queue", label: "Queue" },
+    // Only offered when the provider supplies authorised lyrics for this track.
+    ...(track.hasLyrics ? [{ id: "lyrics" as const, label: "Lyrics" }] : []),
+  ];
+  const tab = tabs.some((t) => t.id === chosen) ? chosen : "details";
 
   return (
     <section
@@ -45,57 +56,82 @@ export function RadioView() {
         </Link>
       </Button>
 
-      <div className="mt-6 grid items-center gap-10 md:grid-cols-2">
-        <div className="relative mx-auto aspect-square w-full max-w-md">
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 -z-10 scale-110 rounded-full bg-amber/25 blur-3xl"
-          />
-          <div className="relative size-full overflow-hidden rounded-2xl border border-gold/30 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.8)]">
-            <Artwork track={selectedTrack} priority sizes="(min-width: 768px) 40vw, 90vw" />
+      <h1 id="radio-heading" className="sr-only">
+        Now playing: {track.title} by {track.artist}
+      </h1>
+
+      <div className="mt-6">
+        <VintageRadio />
+      </div>
+
+      <div className="mt-8 overflow-hidden rounded-2xl border border-gold/20 bg-ink-2">
+        <div role="tablist" aria-label="Track information" className="flex items-center border-b border-gold/15">
+          {tabs.map((t) => (
+            <button
+              key={t.id}
+              role="tab"
+              type="button"
+              id={`tab-${t.id}`}
+              aria-selected={tab === t.id}
+              aria-controls={`panel-${t.id}`}
+              onClick={() => setChosen(t.id)}
+              className={cn(
+                "px-5 py-3 text-sm outline-none transition-colors focus-visible:bg-walnut/40",
+                tab === t.id ? "border-b-2 border-amber text-amber" : "text-mute hover:text-cream",
+              )}
+            >
+              {t.label}
+            </button>
+          ))}
+          <div className="ml-auto pr-3">
+            <FavoriteButton track={track} className="border border-gold/25" />
           </div>
         </div>
 
-        <div>
-          <p className="text-xs font-medium uppercase tracking-[0.3em] text-amber">
-            Selected track
-          </p>
-          <h1
-            id="radio-heading"
-            className="mt-3 font-display text-4xl font-semibold leading-tight text-cream sm:text-5xl"
-          >
-            {selectedTrack.title}
-          </h1>
-          <p className="mt-2 text-xl text-mute">{selectedTrack.artist}</p>
-          <p className="mt-1 text-sm italic text-mute/80">{selectedTrack.album}</p>
-
-          <div className="mt-5 flex flex-wrap gap-2 text-xs">
-            <span className="rounded-full border border-gold/30 px-3 py-1 text-gold">
-              {getGenre(selectedTrack.genre).name}
-            </span>
-            {selectedTrack.mood.map((m) => (
-              <span key={m} className="rounded-full border border-gold/15 px-3 py-1 text-mute">
-                {getMood(m).name}
-              </span>
-            ))}
-          </div>
-
-          {station && (
-            <p className="mt-6 text-sm text-mute">
-              Station: <span className="text-cream">{station.name}</span> ·{" "}
-              <span className="text-gold">{station.frequency} FM</span>
-            </p>
+        <div role="tabpanel" id={`panel-${tab}`} aria-labelledby={`tab-${tab}`}>
+          {tab === "details" && (
+            <div className="space-y-4 p-6">
+              <div>
+                <p className="font-display text-2xl text-cream">{track.title}</p>
+                <p className="text-mute">
+                  {track.artist}
+                  {track.album ? <span className="italic"> · {track.album}</span> : null}
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-2 text-xs">
+                <ProviderBadge provider={track.provider} />
+                <span className="text-gold">
+                  Playing via {providerMeta[track.provider].playbackLabel}
+                </span>
+                {track.license && (
+                  <a
+                    href={track.license.url ?? undefined}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="rounded-full border border-gold/20 px-3 py-1 text-mute hover:text-cream"
+                  >
+                    Licensed {track.license.name}
+                  </a>
+                )}
+              </div>
+              {track.sourceUrl && (
+                <a
+                  href={track.sourceUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-sm text-gold underline-offset-4 hover:underline"
+                >
+                  {track.provider === "jamendo"
+                    ? `${track.artist} on Jamendo`
+                    : `View on ${providerMeta[track.provider].label}`}
+                  <ExternalLink className="size-3.5" aria-hidden="true" />
+                </a>
+              )}
+              {!track.hasLyrics && <LyricsUnavailable />}
+            </div>
           )}
-
-          <div className="mt-6 flex items-center gap-3">
-            <FavoriteButton track={selectedTrack} className="border border-gold/25" />
-            <span className="text-sm text-mute">Save to favorites</span>
-          </div>
-
-          <p className="mt-8 rounded-xl border border-gold/20 bg-ink-2 p-4 text-sm leading-relaxed text-mute">
-            Your track is lined up. The vintage radio player and full audio playback arrive in
-            the next phase.
-          </p>
+          {tab === "queue" && <QueuePanel />}
+          {tab === "lyrics" && <LyricsPanel key={track.id} track={track} />}
         </div>
       </div>
     </section>

@@ -5,12 +5,10 @@ import { Heart } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { TrackCard } from "@/components/music/track-card";
-import { useMusic } from "@/components/providers/music-provider";
-import { getTracksByIds } from "@/data/music";
+import { useFavorites } from "@/components/providers/music-provider";
 
 export function FavoritesView() {
-  const { favoriteIds } = useMusic();
-  const favorites = getTracksByIds(favoriteIds);
+  const { favorites } = useFavorites();
 
   return (
     <section
@@ -34,7 +32,7 @@ export function FavoritesView() {
         <ul className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
           {favorites.map((track) => (
             <li key={track.id}>
-              <TrackCard track={track} />
+              <TrackCard track={track} queue={favorites} />
             </li>
           ))}
         </ul>

@@ -4,6 +4,7 @@ import localFont from "next/font/local";
 import { MusicProvider } from "@/components/providers/music-provider";
 import { Navbar } from "@/components/site/navbar";
 import { Footer } from "@/components/site/footer";
+import { MiniPlayer } from "@/components/player/mini-player";
 import "./globals.css";
 
 // Self-hosted variable fonts (Inter + Playfair Display), so builds never
@@ -54,6 +55,7 @@ export default function RootLayout({
           <Navbar />
           <main>{children}</main>
           <Footer />
+          <MiniPlayer />
         </MusicProvider>
       </body>
     </html>

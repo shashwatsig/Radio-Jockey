@@ -4,7 +4,7 @@ import * as React from "react";
 import { Coffee, Crosshair, Heart, Hourglass, Moon, Zap } from "lucide-react";
 
 import { moods } from "@/data/categories";
-import { tracks, type MoodId } from "@/data/music";
+import type { MoodId } from "@/data/music";
 import { cn } from "@/lib/utils";
 
 const icons: Record<MoodId, React.ComponentType<{ className?: string }>> = {
@@ -27,7 +27,6 @@ export function MoodPicker({ selected, onSelect }: MoodPickerProps) {
       {moods.map((mood) => {
         const Icon = icons[mood.id];
         const active = selected === mood.id;
-        const count = tracks.filter((t) => t.mood.includes(mood.id)).length;
         return (
           <li key={mood.id}>
             <button
@@ -53,7 +52,6 @@ export function MoodPicker({ selected, onSelect }: MoodPickerProps) {
                 {mood.name}
               </span>
               <span className="mt-1 text-sm leading-snug text-mute">{mood.description}</span>
-              <span className="mt-3 text-xs text-gold">{count} songs</span>
             </button>
           </li>
         );

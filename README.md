@@ -29,3 +29,16 @@ Then open [http://localhost:3000](http://localhost:3000) in your browser and scr
 - `components/site/`, `components/explore/`, `components/radio/`, `components/favorites/` — Landing sections and music discovery UI
 - `lib/particle-utils.ts` & `lib/scroll-animation.ts` — Reference image contour sampling, GPU buffer pairing, and GSAP ScrollTrigger timeline
 - `public/images/` — Reference images (`musical-illustration.jpg`, transparent `radio.png`, `radio-sketch.jpg`, `radio-original.png`)
+
+## Multi-provider music
+
+Search, trending and playback run on real providers (no hardcoded songs):
+
+| Provider | Discovery | Playback |
+|---|---|---|
+| Jamendo | search, trending, licences, lyrics (when supplied) | direct stream in the radio player |
+| Audius | search, trending | direct stream via the official stream endpoint |
+| YouTube | search (Data API), trending | official embedded player |
+| Spotify (optional) | search | official embed only |
+
+Copy `.env.example` to `.env.local` and fill in your keys (see comments there). Keys are read only on the server (`lib/music`, `app/api/music`). Providers without keys are skipped.

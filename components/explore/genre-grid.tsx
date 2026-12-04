@@ -3,7 +3,7 @@
 import Image from "next/image";
 
 import { genres } from "@/data/categories";
-import { tracks, type GenreId } from "@/data/music";
+import type { GenreId } from "@/data/music";
 import { cn } from "@/lib/utils";
 
 type GenreGridProps = {
@@ -16,7 +16,6 @@ export function GenreGrid({ selected, onSelect }: GenreGridProps) {
     <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
       {genres.map((genre) => {
         const active = selected === genre.id;
-        const count = tracks.filter((t) => t.genre === genre.id).length;
         return (
           <li key={genre.id}>
             <button
@@ -47,7 +46,6 @@ export function GenreGrid({ selected, onSelect }: GenreGridProps) {
                   <span className="font-display text-lg font-semibold text-cream sm:text-xl">
                     {genre.name}
                   </span>
-                  <span className="text-xs text-gold">{count} songs</span>
                 </span>
                 <span className="line-clamp-2 text-xs leading-snug text-cream/80 sm:text-sm">
                   {genre.description}
