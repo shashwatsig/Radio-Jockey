@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2B2018"/><stop offset="1" stop-color="#120D09"/></linearGradient>
+<radialGradient id="glow" cx="0.3" cy="0.25" r="0.9"><stop offset="0" stop-color="#A56B36" stop-opacity="0.35"/><stop offset="1" stop-color="#A56B36" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="600" height="600" fill="url(#bg)"/>
+<rect width="600" height="600" fill="url(#glow)"/>
+<circle cx="447.6" cy="192" r="84" fill="#F5D9A8" opacity="0.92"/><circle cx="396" cy="168" r="72" fill="#2B2018" opacity="0.8"/><rect x="0" y="419.9" width="81.5" height="180.1" fill="#120D09" opacity="0.92"/><rect x="20.4" y="456" width="16.3" height="16.3" fill="#A56B36"/><rect x="87.5" y="324.1" width="40.7" height="275.9" fill="#120D09" opacity="0.92"/><rect x="97.6" y="379.3" width="8.1" height="8.1" fill="#A56B36"/><rect x="134.2" y="448.3" width="45" height="151.7" fill="#120D09" opacity="0.92"/><rect x="185.1" y="312.9" width="67.4" height="287.1" fill="#120D09" opacity="0.92"/><rect x="202" y="370.4" width="13.5" height="13.5" fill="#A56B36"/><rect x="258.5" y="381.3" width="44.6" height="218.7" fill="#120D09" opacity="0.92"/><rect x="309.1" y="361.2" width="73.5" height="238.8" fill="#120D09" opacity="0.92"/><rect x="388.6" y="421.8" width="42.9" height="178.2" fill="#120D09" opacity="0.92"/><rect x="437.5" y="407.4" width="48.1" height="192.6" fill="#120D09" opacity="0.92"/><rect x="491.6" y="384.7" width="72.2" height="215.3" fill="#120D09" opacity="0.92"/><rect x="509.7" y="427.8" width="14.4" height="14.4" fill="#A56B36"/><rect x="569.8" y="369.2" width="65.5" height="230.8" fill="#120D09" opacity="0.92"/>
+</svg>

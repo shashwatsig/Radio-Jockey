@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4A5A2E"/><stop offset="1" stop-color="#1D2412"/></linearGradient>
+<radialGradient id="glow" cx="0.3" cy="0.25" r="0.9"><stop offset="0" stop-color="#D6A45C" stop-opacity="0.35"/><stop offset="1" stop-color="#D6A45C" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="600" height="600" fill="url(#bg)"/>
+<rect width="600" height="600" fill="url(#glow)"/>
+<circle cx="199.8" cy="180" r="72" fill="#F2E2B8" opacity="0.9"/><polygon points="0,600 0,178.7 100,196.9 200,248 300,260.7 400,191 500,169.5 600,273 600,600" fill="#1D2412" opacity="0.6"/><polygon points="0,600 0,266.7 100,337 200,336.3 300,279.3 400,340 500,365.6 600,278.4 600,600" fill="#4A5A2E" opacity="0.7"/><polygon points="0,600 0,319.1 100,345.9 200,381.7 300,352.6 400,324.4 500,442.3 600,398.6 600,600" fill="#1D2412" opacity="0.8"/><polygon points="0,600 0,391.3 100,512.4 200,432.3 300,493.1 400,471.9 500,451 600,423.1 600,600" fill="#4A5A2E" opacity="0.9"/>
+</svg>

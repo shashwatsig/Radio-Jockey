@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 700" fill="none">
+  <defs>
+    <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#A56B36"/>
+      <stop offset="0.5" stop-color="#7A4524"/>
+      <stop offset="1" stop-color="#542B17"/>
+    </linearGradient>
+    <linearGradient id="face" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2A1B11"/>
+      <stop offset="1" stop-color="#17120E"/>
+    </linearGradient>
+    <radialGradient id="dial" cx="0.5" cy="0.5" r="0.6">
+      <stop offset="0" stop-color="#FFB45A"/>
+      <stop offset="1" stop-color="#FF9D32"/>
+    </radialGradient>
+  </defs>
+  <!-- antenna -->
+  <path d="M330 120 L230 30 M570 120 L670 30" stroke="#D6A45C" stroke-width="8" stroke-linecap="round"/>
+  <!-- feet -->
+  <rect x="150" y="610" width="90" height="40" rx="10" fill="#542B17"/>
+  <rect x="660" y="610" width="90" height="40" rx="10" fill="#542B17"/>
+  <!-- body -->
+  <rect x="60" y="110" width="780" height="510" rx="56" fill="url(#wood)" stroke="#D6A45C" stroke-opacity="0.6" stroke-width="4"/>
+  <rect x="90" y="140" width="720" height="450" rx="34" fill="url(#face)" stroke="#D6A45C" stroke-opacity="0.35" stroke-width="3"/>
+  <!-- speaker grille -->
+  <circle cx="300" cy="365" r="165" fill="#120D09" stroke="#A56B36" stroke-width="5"/>
+  <g stroke="#A56B36" stroke-opacity="0.7" stroke-width="5" stroke-linecap="round">
+    <path d="M190 290h220M170 330h260M165 370h270M170 410h260M190 450h220"/>
+  </g>
+  <!-- dial window -->
+  <rect x="520" y="190" width="250" height="110" rx="14" fill="#120D09" stroke="#D6A45C" stroke-width="4"/>
+  <rect x="540" y="210" width="210" height="70" rx="8" fill="url(#dial)" opacity="0.85"/>
+  <g stroke="#542B17" stroke-width="3">
+    <path d="M560 225v40M590 235v30M620 225v40M650 235v30M680 225v40M710 235v30"/>
+  </g>
+  <path d="M640 200v90" stroke="#090807" stroke-width="4"/>
+  <!-- knobs -->
+  <circle cx="580" cy="440" r="52" fill="#542B17" stroke="#D6A45C" stroke-width="5"/>
+  <circle cx="580" cy="440" r="34" fill="#A56B36"/>
+  <path d="M580 412v28" stroke="#090807" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="712" cy="440" r="52" fill="#542B17" stroke="#D6A45C" stroke-width="5"/>
+  <circle cx="712" cy="440" r="34" fill="#A56B36"/>
+  <path d="M712 412v28" stroke="#090807" stroke-width="5" stroke-linecap="round"/>
+  <!-- brand plate -->
+  <rect x="520" y="520" width="250" height="30" rx="6" fill="#D6A45C" opacity="0.85"/>
+</svg>
